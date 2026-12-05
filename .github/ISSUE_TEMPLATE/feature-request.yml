@@ -1,0 +1,17 @@
+name: Feature request
+description: An option, a category, or a field efkt should add
+labels: ['✨ enhancement']
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do
+      description: The report you want, and why today's options and categories can't give it.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example
+      description: If you can, a component and the report you expect for it.
+      render: tsx

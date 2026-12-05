@@ -1,0 +1,31 @@
+name: Bug report
+description: efkt puts an effect in the wrong category, misses one, or fails
+labels: ['🐛 bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security vulnerability, see [SECURITY.md](https://github.com/raaqimorg/efkt/blob/main/.github/SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what you saw instead. Include the command you ran and the part of the report that is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Code that reproduces it
+      description: The smallest component or file that shows the problem.
+      render: tsx
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Versions
+      description: The output of `efkt --version`, `node --version`, and your OS.
+      placeholder: 'efkt 0.1.0, Node 22.12.0, macOS 26'
+    validations:
+      required: true

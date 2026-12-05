@@ -1,0 +1,65 @@
+{
+  "name": "@raaqimorg/efkt",
+  "version": "0.1.0",
+  "description": "Find, sort, and report every useEffect in a React codebase, as JSON or Markdown.",
+  "license": "MIT",
+  "author": "Raaqim (https://raaqim.org)",
+  "homepage": "https://github.com/raaqimorg/efkt#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/raaqimorg/efkt.git"
+  },
+  "bugs": {
+    "url": "https://github.com/raaqimorg/efkt/issues"
+  },
+  "funding": "https://github.com/sponsors/raaqimorg",
+  "keywords": [
+    "react",
+    "useEffect",
+    "hooks",
+    "cli",
+    "static-analysis",
+    "code-audit"
+  ],
+  "type": "module",
+  "bin": {
+    "efkt": "dist/efkt.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+    "build": "bun build src/cli.ts --target node --packages external --outfile dist/efkt.js && chmod +x dist/efkt.js",
+    "check": "tsc --noEmit",
+    "lint": "oxlint --type-aware --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "vitest run",
+    "ci": "bun run format:check && bun run lint && bun run check && bun run build && bun run test && bun run test:scripts",
+    "test:scripts": "bun test --timeout 30000 ./scripts/"
+  },
+  "packageManager": "bun@1.4.4",
+  "engines": {
+    "node": ">=22.12",
+    "bun": ">=1.4"
+  },
+  "dependencies": {
+    "globby": "^16.2.4",
+    "oxc-parser": "^0.161.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.11",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
