@@ -1,14 +1,14 @@
-<h1 align="center">efkt</h1>
+<h1 align="center">efkt <sub dir="rtl">أثر</sub></h1>
 
+<p align="center" dir="rtl"><b>كل useEffect في مشروعك، مرتّبًا حسب الخطورة</b></p>
 <p align="center">Find every <code>useEffect</code> in a React codebase, sort each one by risk, and report them as Markdown or JSON</p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@raaqimorg/efkt"><img alt="npm" src="https://img.shields.io/npm/v/@raaqimorg/efkt"></a>
   <a href="https://github.com/raaqimorg/efkt/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/raaqimorg/efkt/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-blue.svg"></a>
 </p>
 
-efkt is a small command-line tool for auditing React effects. It reads every JavaScript and TypeScript file in a folder, finds each `useEffect`, `useLayoutEffect`, and `useInsertionEffect`, and sorts each effect by its dependency array and whether it returns a cleanup. The report fits a code audit, a pull request, or an LLM review. efkt reads files and writes to stdout. It writes no files, runs none of the code it reads, and sends nothing over the network.
+efkt is a small command-line tool for auditing React effects. It finds each `useEffect`, `useLayoutEffect`, and `useInsertionEffect` in a folder, and sorts each one by its dependency array and whether it returns a cleanup. It writes no files, runs none of the code it reads, and sends nothing over the network.
 
 ## What it does
 
@@ -117,7 +117,7 @@ The health rating follows from the counts:
 3. efkt finds each call to `useEffect`, `useLayoutEffect`, or `useInsertionEffect`, bare or as a member such as `React.useEffect`, reads its dependency array, and checks its callback for a cleanup.
 4. It records the file, the enclosing component or hook, the lines, the code, and the dependencies, then writes the report.
 
-| Path                                     | What it holds                                                 |
+| Part                                     | Role                                                          |
 | ---------------------------------------- | ------------------------------------------------------------- |
 | [`src/cli.ts`](src/cli.ts)               | The entry: reads the options, scans, writes the report        |
 | [`src/args.ts`](src/args.ts)             | The options and the help text                                 |
@@ -135,38 +135,45 @@ The health rating follows from the counts:
 - **Names, not imports.** Any function called `useEffect` counts, wherever it comes from, because libraries often re-export React's hooks.
 - **JSX comments leave braces.** `--strip-comments` turns `{/* note */}` into `{}`.
 
+## Develop
+
+You need [Bun](https://bun.sh) 1.4 or later, and [Node.js](https://nodejs.org) 22.12 or later.
+
+```bash
+git clone https://github.com/raaqimorg/efkt.git
+cd efkt
+bun install      # also turns on the git hooks
+bun run build    # writes dist/efkt.js
+bun run ci       # format, lint, types, build, and tests
+```
+
+`node dist/efkt.js <path>` runs the build you made.
+
 ## Contributing
 
-Report a wrong category or a missed effect with the [Bug report](https://github.com/raaqimorg/efkt/issues/new?template=bug-report.yml) form, and ask for an option, a category, or a field with the [Feature request](https://github.com/raaqimorg/efkt/issues/new?template=feature-request.yml) form. To change code:
+Report a problem or suggest a change with the [issue forms](https://github.com/raaqimorg/efkt/issues/new/choose). To change code:
 
 1. Open an issue.
 2. Fork the repo, and branch off `main`.
-3. Run `bun install`, then `bun run ci`.
+3. Run `bun run ci`.
 4. Open a pull request into `main`, with `Closes #<issue>` in its description.
 
 [`CONTRIBUTING.md`](.github/CONTRIBUTING.md) gives the full steps. [`AGENTS.md`](AGENTS.md) gives the layout and the rules, written for AI agents and useful to anyone.
 
-<details>
-<summary><b>What <code>bun run ci</code> checks</b></summary>
-<br>
-
-It runs the format check (oxfmt), the lint (oxlint with type information), the type check (`tsc`), the build of `dist/efkt.js`, the unit tests (Vitest, with the CLI tests run under Node), and the script tests (Bun).
-
-The pre-commit hook checks the commit identity, the forbidden terms, and the format. The pre-push hook runs the lint, the build, and the tests. GitHub Actions runs `bun run ci` and gitleaks on every push and pull request.
-
-</details>
-
 ## Contact
 
-[Raaqim](https://raaqim.org) maintains efkt. Raaqim builds Arabic and Islamic digital projects.
+[Raaqim](https://raaqim.org) maintains efkt.
 
-| For                                                             | Use                                                                                                   |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| A wrong category or a missed effect                             | The [Bug report](https://github.com/raaqimorg/efkt/issues/new?template=bug-report.yml) form           |
-| A new option, category, or field                                | The [Feature request](https://github.com/raaqimorg/efkt/issues/new?template=feature-request.yml) form |
-| A security report, kept private ([policy](.github/SECURITY.md)) | **Report a vulnerability** on the repository's Security tab                                           |
-| Anything else                                                   | contact@raaqim.org                                                                                    |
+| For                                                             | Use                                                                    |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| A problem or an idea                                            | The [issue forms](https://github.com/raaqimorg/efkt/issues/new/choose) |
+| A security report, kept private ([policy](.github/SECURITY.md)) | **Report a vulnerability** on the repository's Security tab            |
+| Anything else                                                   | contact@raaqim.org                                                     |
 
 ## License
 
-The code is [MIT](LICENSE). The code of conduct is in [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md).
+The code is [MIT](LICENSE). [`NOTICE`](NOTICE) lists any third-party material and its terms. The code of conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org) 2.1.
+
+<br>
+
+<p align="center" dir="rtl">قَالَ رَسُولُ اللَّهِ ﷺ: «إِنَّ اللَّهَ كَتَبَ الإِحْسَانَ عَلَى كُلِّ شَىْءٍ»<br><sub>رواه مسلم (١٩٥٥)</sub></p>
