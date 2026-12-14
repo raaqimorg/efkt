@@ -48,13 +48,13 @@
   },
   "dependencies": {
     "globby": "^16.2.4",
-    "oxc-parser": "^0.161.0"
+    "oxc-parser": "^0.162.0"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.11",
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0",
+    "@types/node": "^26.6.12",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "typescript": "6.0.3",
     "vitest": "^5.1.2"
